@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torres Dijay Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Torres Dijay, a future Data Analyst with a Bachelor of Science in Computer Science."
+  />
+
+  <!-- Fonts: Inter + JetBrains Mono with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG favicon so the page has zero missing asset requests -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafaf9' font-family='monospace' font-size='15' font-weight='700'%3EDT%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Apply saved theme before paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">DT</span>
+        <span class="brand-name">Dijay Torres</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Bachelor of Science in Computer Science</span>
+          </div>
+
+          <h1 class="hero-title">
+            Aspiring Data Analyst & Computer Science Student
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Dijay Torres</strong>, an aspiring Data Analyst with a Bachelor of Science in Computer Science. Passionate about transforming raw data into valuable insights and developing technology-driven solutions that support informed decision-making.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View selected work</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          </div>
+
+          <div class="hero-meta">
+            <a href="https://github.com/Ego0103" target="_blank" rel="noreferrer" class="meta-link">GitHub</a>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <a href="https://www.linkedin.com/in/dijay-torres-966904455/" target="_blank" rel="noreferrer" class="meta-link">LinkedIn</a>
+            <span class="meta-sep" aria-hidden="true">/</span>
+              <button type="button" class="meta-link copy-email-btn" data-email="dijaybernal1221@gmail.com">
+                dijaybernal1221@gmail.com
+                <span class="copy-hint">(copy)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-media reveal">
+            <div class="hero-photo-frame" id="hero-photo-frame">
+              <img
+                src="assets/profile.jpg"
+                alt="Portrait of Dijay Torres"
+                class="hero-photo"
+                id="hero-photo"
+              />
+              <div class="hero-photo-placeholder" aria-hidden="true">
+                <span class="placeholder-initials">DT</span>
+                <span class="placeholder-hint">Add <code>assets/profile.jpg</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2 class="section-title">Projects</h2>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="1st-year" role="tab" aria-selected="false">
+              1st Year
+            </button>
+            <button type="button" class="filter-btn" data-filter="2nd-year" role="tab" aria-selected="false">
+              2nd Year
+            </button>
+            <button type="button" class="filter-btn" data-filter="4th-year" role="tab" aria-selected="false">
+              4th Year
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal" data-category="1st-year">
+            <div class="project-preview preview-zinc" aria-hidden="true">
+              <div class="mini-terminal">
+                <div class="term-row"><span class="prompt">$</span> ./barber-shapp</div>
+                <div class="term-row muted">&gt; Barber Shop CLI Application</div>
+                <div class="term-row accent">✓ Built with C</div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-year">2022</span>
+                <span class="project-type">1st Year Project</span>
+              </div>
+              <h3 class="project-title">Barber Shop/App using C language</h3>
+              <p class="project-desc">
+                An interactive command-line barbershop application developed in C.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>C</li>
+                <li>CLI</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/Ego0103/C103-Barber-ShAPP" target="_blank" rel="noreferrer" class="text-link">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal" data-category="2nd-year">
+            <div class="project-preview preview-slate" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mini-chart">
+                  <div class="bar b1"></div>
+                  <div class="bar b2"></div>
+                  <div class="bar b3"></div>
+                  <div class="bar b4"></div>
+                  <div class="bar b5"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-year">2024</span>
+                <span class="project-type">2nd Year Project</span>
+              </div>
+              <h3 class="project-title">School Grading System</h3>
+              <p class="project-desc">
+                A school grading system with a graphical user interface developed in Python and
+                backed by MySQL.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>MySQL</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/Ego0103/School-Grading-System" target="_blank" rel="noreferrer" class="text-link">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal" data-category="2nd-year">
+            <div class="project-preview preview-stone" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mini-lines">
+                  <div class="line w-70"></div>
+                  <div class="line w-90"></div>
+                  <div class="line w-55"></div>
+                  <div class="line w-80 accent"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-year">2025</span>
+                <span class="project-type">2nd Year Portfolio Activity Project</span>
+              </div>
+              <h3 class="project-title">Portfolio Activity Project</h3>
+              <p class="project-desc">
+                A simple portfolio web application built using PHP, HTML, JavaScript, and CSS.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>PHP</li>
+                <li>HTML</li>
+                <li>JavaScript</li>
+                <li>CSS</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/Ego0103/7WEB2-Activities-2025" target="_blank" rel="noreferrer" class="text-link">Source code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal" data-category="4th-year">
+            <div class="project-preview preview-sand" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mini-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mini-cards">
+                  <div class="mini-card"></div>
+                  <div class="mini-card"></div>
+                  <div class="mini-card"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-year">2026</span>
+                <span class="project-type">4th Year Project</span>
+              </div>
+              <h3 class="project-title">Capstone Project Fair Assessment</h3>
+              <p class="project-desc">
+                A tricycle fare matrix assessment application built exclusively for Angeles City,
+                Pampanga.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>TypeScript</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>React Native</li>
+                <li>PostgreSQL</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/Ego0103/fair" target="_blank" rel="noreferrer" class="text-link">Source code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="eyebrow">About</p>
+            <p>
+              I am a Computer Science student with a growing interest in Data Analytics, Business
+              Intelligence, and technology-driven solutions. I enjoy working with data, exploring
+              patterns, and transforming information into meaningful insights that support better
+              decision-making.
+            </p>
+            <p>
+              I have foundational knowledge of Python, MySQL, Microsoft Excel, and Power BI, along
+              with experience in data cleaning, data visualization, and basic programming. I am
+              continuously improving my technical and analytical skills through academic projects,
+              self-learning, and hands-on experiences.
+            </p>
+            <p>
+              I am eager to gain practical industry experience, contribute to real-world projects,
+              and grow as an aspiring Data Analyst.
+            </p>
+          </div>
+
+          <div class="skills-panel reveal">
+            <div class="skill-group">
+              <h3 class="skill-heading">Data &amp; BI Tools</h3>
+              <p class="skill-list">Python, MySQL, Microsoft Excel, Power BI</p>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-heading">Analytics &amp; Methods</h3>
+              <p class="skill-list">Data Cleaning, Data Visualization, Pattern Exploration, Business Intelligence</p>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-heading">Development &amp; CS Foundations</h3>
+              <p class="skill-list">Basic Programming, User Interfaces, Backend Systems, Integrations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-intro reveal">
+            <p class="eyebrow">Contact</p>
+            <h2 class="section-title">Let's turn data into insights.</h2>
+            <p class="contact-text">
+              Interested in data analytics, business intelligence, or potential collaborations?
+              Whether you have an opportunity, a project idea, or a question about data-driven
+              solutions, I'd be happy to connect. Send me a message or reach out through my email.
+            </p>
+
+            <div class="direct-email">
+              <span class="direct-label">Direct email</span>
+              <div class="email-box">
+                <code>dijaybernal1221@gmail.com</code>
+                <button
+                  type="button"
+                  class="btn btn-small copy-email-btn"
+                  data-email="dijaybernal1221@gmail.com"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form
+            class="contact-form reveal"
+            id="contact-form"
+            action="https://formsubmit.co/dijaybernal1221@gmail.com"
+            method="POST"
+            data-recipient="dijaybernal1221@gmail.com"
+            novalidate
+          >
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="text"
+              name="_honey"
+              class="hp-field"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Tell me a bit about your project or team..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="contact-submit">Send message</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="year">2026</span> Dijay Torres. Built with semantic HTML, CSS, and vanilla JS.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Ego0103" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/dijay-torres-966904455/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
