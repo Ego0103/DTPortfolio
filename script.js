@@ -117,7 +117,7 @@
     });
   });
 
-  // 6. Contact form validation + direct web submission via FormSubmit AJAX
+  // 6. Contact form validation + direct web submission via Web3Forms
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
   const submitBtn = document.getElementById("contact-submit");
@@ -143,17 +143,11 @@
         return;
       }
 
-      if (window.location.protocol === "file:") {
-        formStatus.textContent =
-          "Direct web sending requires your live site (https://). Please test on your GitHub Pages link.";
-        formStatus.classList.add("is-error");
-        return;
-      }
-
       const recipient =
         contactForm.getAttribute("data-recipient") || "dijaybernal1221@gmail.com";
-      const formData = new FormData(contactForm);
-      formData.set("_subject", "Portfolio inquiry from " + name);
+      const accessKeyInput = contactForm.elements.namedItem("access_key");
+      const fromNameInput = contactForm.elements.namedItem("from_name");
+      const botcheckInput = contactForm.elements.namedItem("botcheck");
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -161,21 +155,37 @@
       }
       formStatus.textContent = "Sending your message...";
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
-        const response = await fetch(
-          "https://formsubmit.co/ajax/" + encodeURIComponent(recipient),
-          {
-            method: "POST",
-            headers: {
-              Accept: "application/json",
-            },
-            body: formData,
-          }
-        );
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: accessKeyInput ? accessKeyInput.value : "",
+            subject: "Portfolio inquiry from " + name,
+            from_name: fromNameInput ? fromNameInput.value : "Portfolio Contact Form",
+            name: name,
+            email: email,
+            message: message,
+            botcheck: botcheckInput ? botcheckInput.checked : false,
+          }),
+          signal: controller.signal,
+        });
 
-        const result = await response.json();
+        const rawText = await response.text();
+        let result = {};
+        try {
+          result = rawText ? JSON.parse(rawText) : {};
+        } catch (parseErr) {
+          result = {};
+        }
 
-        if (response.ok && (result.success === true || result.success === "true")) {
+        if (response.ok && result.success === true) {
           formStatus.textContent = "Message sent! Thank you for reaching out.";
           formStatus.classList.add("is-success");
           showToast("Message sent to " + recipient);
@@ -187,10 +197,16 @@
           formStatus.classList.add("is-error");
         }
       } catch (err) {
-        formStatus.textContent =
-          "Network error while sending. Please check your connection or email directly.";
+        if (err && err.name === "AbortError") {
+          formStatus.textContent =
+            "Request timed out. Please try again or email directly.";
+        } else {
+          formStatus.textContent =
+            "Network error while sending. Please check your connection or email directly.";
+        }
         formStatus.classList.add("is-error");
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = "Send message";
