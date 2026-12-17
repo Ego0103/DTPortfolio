@@ -166,7 +166,10 @@
             Accept: "application/json",
           },
           body: JSON.stringify({
-            access_key: accessKeyInput ? accessKeyInput.value : "",
+            access_key:
+              accessKeyInput && accessKeyInput.value
+                ? accessKeyInput.value
+                : "741cbef3-1c61-4f95-90b0-b4d87bbf0f64",
             subject: "Portfolio inquiry from " + name,
             from_name: fromNameInput ? fromNameInput.value : "Portfolio Contact Form",
             name: name,
